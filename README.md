@@ -1,6 +1,6 @@
 # Spider Farmer firmware and BLE compatibility
 
-The catalog covers 39 firmware images for seven main-device families and five wired accessory families. Three companion data files are listed separately.
+The catalog covers 47 firmware files for seven main-device families and ten wired device families. Two of the files are identical copies of the S-Station 1.12 image. Three companion data files are listed separately.
 
 ## Main devices
 
@@ -73,6 +73,9 @@ The first confirmed AES-only CB, AC5 and AC10 release is 3.12. The directly comp
 | [SF-GGS-PS1-1.5.bin](SF-GGS-PS1-1.5.bin) (`V1.5`) | 2025-08-25 | 2025-10-24 | 1,801,600 | `2375c224d774aa87c715157a2ab21999e225ed02caed549ed96d4c1a41a11f86` |
 | [SF-GGS-PS1-1.9-0-1-2.bin](SF-GGS-PS1-1.9-0-1-2.bin) | 2026-02-12 | 2026-03-02 | 1,831,952 | `ba9f68d5bf4a339d73f91dd8779ca75a27dfc931085e0f6589635672c511cc40` |
 | [SF-GGS-PS1-1.12-0-1-2.bin](SF-GGS-PS1-1.12-0-1-2.bin) | 2026-10-16 | 2026-11-23 | 1,838,576 | `fe0445297599e599652fb26e69cb690fbd379e57acf23105c647f64f11e49e34` |
+| [GGS-PS1-1.12.bin](GGS-PS1-1.12.bin) | 2026-10-16 | 2026-11-19 | 1,838,576 | `fe0445297599e599652fb26e69cb690fbd379e57acf23105c647f64f11e49e34` |
+
+`GGS-PS1-1.12.bin` is the same image under the name pattern of the wired accessories. The S-Station can operate as a wired device.
 
 ### S-TG-A light dimmer
 
@@ -94,17 +97,36 @@ The first confirmed AES-only CB, AC5 and AC10 release is 3.12. The directly comp
 
 The Smart G12 descriptors identify the ESP-IDF SDK build. The application build dates are unknown. For AC10, the 2.9 and 3.2 images contain the filename version as a separate literal alongside their older descriptor versions. AC10 2.9 reports a March 22, 2025 build-time string in its status serializer.
 
-## Wired accessories
+## Wired sensors and accessories
 
 These products communicate over RS-485. During an accessory update the phone uses BLE to reach the parent controller, which relays the transfer over the wired bus. The parent’s BLE mode applies to that wireless leg.
 
 | Product | Firmware model | Wired type | Target hardware | Firmware releases |
 |---|---|---|---|---|
+| Three-in-one soil temperature, moisture and conductivity probe | GGS-STHE | `0xAA01` | 2.0 | 2.2 |
+| Air temperature and humidity sensor | GGS-SH | `0xAA02` | 4.0 | 2.1 |
+| CO₂ sensor | GGS-CO2 | `0xAA03` | 2.8 | 2.0, 2.2 |
 | Inline exhaust fan | GGS-AE | `0xAA06` | 4.0 | 2.4, 2.6 |
+| Four-in-one sensor | GGS-SENSOR4, named GGS-PPFD in CB 2.9 | `0xAA0A` | 4.0 | 2.2 |
 | Grow-room heater | GGS-HEATER | `0xAA0B` | 3.0 | 3.9 |
 | Dehumidifier | GGS-CDH | `0xAA0D` | 1.0 | 1.4 |
 | Humidifier | GGS-HUMIDIFIER | `0xAA0E` | 5.0 | 2.1 |
+| Five-in-one environmental sensor | GGS-SENSOR5 | `0xAA10` | 2.0 | 2.4, 2.5 |
 | GGS IR Remote / AC Companion | GGS-IR / SF-IRAC | `0xAA13` | 1.0 | 1.3 |
+
+Each image targets one hardware version. The sensor and accessory images embed their wired type, target hardware and firmware version, and these values match the filenames.
+
+### Sensor images
+
+| File (internal version if different) | Build date | Modified (UTC) | Bytes | SHA-256 |
+|---|---|---|---:|---|
+| [GGS-STHE-2.2.bin](GGS-STHE-2.2.bin) | 2025-02-24 | 2025-06-23 | 13,744 | `62ece32722cdf1c043a7af0bf6b206c9ea12a22faf85c6350ee74f62f5a40cac` |
+| [GGS-SH-2.1.bin](GGS-SH-2.1.bin) | 2025-04-14 | 2025-06-23 | 19,696 | `ad5443b63bb16d41b70f321ba30fe6e4d74338f0afa14bac3ee8cb26454ea5e2` |
+| [GGS-CO2-2.0.bin](GGS-CO2-2.0.bin) | 2025-04-07 | 2025-06-23 | 16,876 | `3c73a1cafb65310fad27fd6d95ea1788a01652b67e940f54d6010848266e739f` |
+| [GGS-CO2-2.2.bin](GGS-CO2-2.2.bin) | 2025-09-08 | 2025-11-18 | 16,912 | `fe043a31a9c96ec0830d5d0cd57c18859efb171a513a457da0ae72b211edaea2` |
+| [GGS-SENSOR4-2.2.bin](GGS-SENSOR4-2.2.bin) | 2025-04-30 | 2025-06-23 | 19,264 | `471764d972e702ae214641e3809ae8ad2eae00b51336e15d3fe3dfd70267d821` |
+| [GGS-SENSOR5-2.4.bin](GGS-SENSOR5-2.4.bin) | 2026-02-04 | 2026-11-19 | 21,508 | `565932fddfb18d4f6e860f7990c71583f81b6a521075aa197dad0423a773c5af` |
+| [GGS-SENSOR5-2.5.bin](GGS-SENSOR5-2.5.bin) | 2026-06-01 | 2026-11-19 | 21,624 | `10cee6e8bf4d437ed121f19b9b93eb515bc6f4bf604f159a89cef73e67fa7d9a` |
 
 ### Accessory images
 
@@ -119,18 +141,13 @@ These products communicate over RS-485. During an accessory update the phone use
 
 ### Other wired device identities
 
-Standalone firmware versions for the following accessory models are unknown. AC5, AC10 and S-Station can also operate as wired devices under type codes `0xAA05`, `0xAA07` and `0xAA0C`, respectively. Their main firmware is listed above.
+No firmware file is known for the following accessory models. AC5, AC10 and S-Station can also operate as wired devices under type codes `0xAA05`, `0xAA07` and `0xAA0C`, respectively. Their main firmware is listed above.
 
 | Wired type | Model | Product or function |
 |---|---|---|
-| `0xAA01` | GGS-STHE | Three-in-one soil temperature, moisture and conductivity probe |
-| `0xAA02` | GGS-SH | Air temperature and humidity sensor |
-| `0xAA03` | GGS-CO2 | CO₂ sensor |
 | `0xAA04` | GGS-AP2 | Two-in-one light and fan adapter |
 | `0xAA08` | GGS-BF | Clip fan, including ClipFan6 |
-| `0xAA0A` | GGS-PPFD / GGS-SENSOR4 | CB 2.9 identifies a PPFD sensor. CB 3.2 and 3.20 use the four-in-one sensor name for the same type code. |
 | `0xAA0F` | GGS-APLC2 | Two-in-one light/control adapter, second generation |
-| `0xAA10` | GGS-SENSOR5 | Five-in-one environmental sensor |
 | `0xAA12` | GGS-APDRY | Accessory listed by CB 3.2. Retail identity unknown. |
 | `0xAA14` | GGS-WATER | Water leak and level detector with refill monitoring |
 
