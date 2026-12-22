@@ -1,6 +1,6 @@
 # Spider Farmer firmware and BLE compatibility
 
-The catalog covers 47 firmware files for seven main-device families and ten wired device families. Two of the files are identical copies of the S-Station 1.12 image. Three companion data files are listed separately.
+The catalog covers 51 firmware files for seven main-device families and ten wired device families. Two of the files are identical copies of the S-Station 1.12 image. Three companion data files are listed separately.
 
 ## Main devices
 
@@ -8,11 +8,11 @@ BLE modes describe the **application payload** on Bluetooth Low Energy. **Mixed*
 
 | Product | Model or board family | Product code | Mixed | AES only | Plaintext |
 |---|---|---:|---|---|---|
-| GGS Grow Controller | SF-GGS-CB | 1004 | 2.9, 3.2, 3.11 | 3.12, 3.14, 3.20 | — |
+| GGS Grow Controller | SF-GGS-CB | 1004 | 2.9, 3.2, 3.11 | 3.12, 3.14, 3.20, 3.23 | — |
 | GGS Pro Controller | SF-GGS-ICB | 1008 | 2.17 | 2.21, 2.22, 3.2, 3.3 | — |
-| AC5 five-outlet power strip | SF-GGS-PS5 / S-ZC5 | 1002 | 2.9, 3.2, 3.9 | 3.12, 3.14 | — |
-| AC10 ten-outlet power strip | SF-GGS-PS10 / S-ZC10 | 1003 | 2.9, 3.2, 3.9 | 3.12, 3.14 | — |
-| GGS S-Station smart energy plug | SF-GGS-PS1 / US-110, US-240, EU-240 | 1007 | 1.4, 1.5 | 1.9, 1.12 | — |
+| AC5 five-outlet power strip | SF-GGS-PS5 / S-ZC5 | 1002 | 2.9, 3.2, 3.9 | 3.12, 3.14, 3.23 | — |
+| AC10 ten-outlet power strip | SF-GGS-PS10 / S-ZC10 | 1003 | 2.9, 3.2, 3.9 | 3.12, 3.14, 3.23 | — |
+| GGS S-Station smart energy plug | SF-GGS-PS1 / US-110, US-240, EU-240 | 1007 | 1.4, 1.5 | 1.9, 1.12, 1.13 | — |
 | SE light dimmer, confirmed on SE4500 | SF-GGS-LC / S-TG-A | 1005 | — | 1.7 | 1.0, 1.1, 1.4, 1.5 |
 | Smart G12 hydroponic system and grow light | SmartG12 | 1001 | — | — | 1.0, 1.7, 1.8 |
 
@@ -34,6 +34,7 @@ The first confirmed AES-only CB, AC5 and AC10 release is 3.12. The directly comp
 | [SF-GGS-CB-3.12-0-2-1.bin](SF-GGS-CB-3.12-0-2-1.bin) | 2026-01-06 | 2026-01-13 | 2,175,760 | `60743c6cf66eaf0b71930e0d4b6333a32f55571fc0abb09675fd3cff673224c8` |
 | [SF-GGS-CB-3.14-0-2-1.bin](SF-GGS-CB-3.14-0-2-1.bin) | 2026-01-20 | 2026-01-28 | 2,183,136 | `e56d75bc9f92e8ad28f60e00b932b716019935c897ca0b745e93381b127c1fd8` |
 | [SF-GGS-CB-3.20-0-2-1.bin](SF-GGS-CB-3.20-0-2-1.bin) | 2026-06-09 | 2026-06-17 | 2,202,848 | `346f6eb6f0646a5f53f7de6080c3df91eb28835d8441e956e551193b832bb5bd` |
+| [SF-GGS-CB-3.23-0-2-1.bin](SF-GGS-CB-3.23-0-2-1.bin) | 2026-12-01 | 2026-12-22 | 2,222,240 | `85debac6096bf406fb27b3b898955b5b2a38fad448f3125257f80e09246fce31` |
 
 ### GGS Pro Controller
 
@@ -54,6 +55,7 @@ The first confirmed AES-only CB, AC5 and AC10 release is 3.12. The directly comp
 | [SF-GGS-PS5-3.9-0-1-2.bin](SF-GGS-PS5-3.9-0-1-2.bin) | 2025-12-15 | 2025-12-22 | 1,645,376 | `cdbfff9a6e7397ee223393c6a7ad0793f758ccd697caaa9a31d474065ae11fe0` |
 | [SF-GGS-PS5-3.12-0-1-2.bin](SF-GGS-PS5-3.12-0-1-2.bin) | 2026-01-06 | 2026-01-13 | 1,645,680 | `8d7e2a29c922da1538436cff89a751b97e0be4f04d03e4011d1c78b2da2d6627` |
 | [SF-GGS-PS5-3.14-0-1-2.bin](SF-GGS-PS5-3.14-0-1-2.bin) | 2026-01-20 | 2026-01-28 | 1,649,872 | `34ac5277f1f92bbd25237513d67a9540a6386af023a874e1c6eb333127afeecd` |
+| [SF-GGS-PS5-3.23-0-1-2.bin](SF-GGS-PS5-3.23-0-1-2.bin) | 2026-11-30 | 2026-12-22 | 1,662,464 | `4bad5b08d2ffcda9992863d488f0e4a79350997c421ba56eeeba6e7b92df1f30` |
 
 ### AC10 power strip
 
@@ -64,6 +66,7 @@ The first confirmed AES-only CB, AC5 and AC10 release is 3.12. The directly comp
 | [SF-GGS-PS10-3.9-0-1-2.bin](SF-GGS-PS10-3.9-0-1-2.bin) | 2025-12-15 | 2025-12-22 | 1,645,632 | `5e813a57a811c6093b79da0a8a00a150adca49e56f0321144059a220f6ed734c` |
 | [SF-GGS-PS10-3.12-0-1-2.bin](SF-GGS-PS10-3.12-0-1-2.bin) | 2026-01-06 | 2026-01-13 | 1,645,920 | `405635bd844ec7a1f5a308b12d91fc7bb6929689609d130e5999c923e7f7a30e` |
 | [SF-GGS-PS10-3.14-0-1-2.bin](SF-GGS-PS10-3.14-0-1-2.bin) | 2026-01-20 | 2026-01-28 | 1,650,128 | `5bd379133aa3855e09cc343ac7b16d1ff0c7c65c41a25fcb4a88b5cd79a29dbf` |
+| [SF-GGS-PS10-3.23-0-1-2.bin](SF-GGS-PS10-3.23-0-1-2.bin) | 2026-11-30 | 2026-12-22 | 1,662,720 | `99a3c197c720544b0169b80b8a78dd811113d900c0614fc8d6d36ab4fdda3ad5` |
 
 ### S-Station plug
 
@@ -73,6 +76,7 @@ The first confirmed AES-only CB, AC5 and AC10 release is 3.12. The directly comp
 | [SF-GGS-PS1-1.5.bin](SF-GGS-PS1-1.5.bin) (`V1.5`) | 2025-08-25 | 2025-10-24 | 1,801,600 | `2375c224d774aa87c715157a2ab21999e225ed02caed549ed96d4c1a41a11f86` |
 | [SF-GGS-PS1-1.9-0-1-2.bin](SF-GGS-PS1-1.9-0-1-2.bin) | 2026-02-12 | 2026-03-02 | 1,831,952 | `ba9f68d5bf4a339d73f91dd8779ca75a27dfc931085e0f6589635672c511cc40` |
 | [SF-GGS-PS1-1.12-0-1-2.bin](SF-GGS-PS1-1.12-0-1-2.bin) | 2026-10-16 | 2026-11-23 | 1,838,576 | `fe0445297599e599652fb26e69cb690fbd379e57acf23105c647f64f11e49e34` |
+| [SF-GGS-PS1-1.13-0-1-2.bin](SF-GGS-PS1-1.13-0-1-2.bin) | 2026-11-20 | 2026-12-22 | 1,844,320 | `fd8599fefdb9e517a2145a976042a5345ce1ac1326413da53df290aa13157b48` |
 | [GGS-PS1-1.12.bin](GGS-PS1-1.12.bin) | 2026-10-16 | 2026-11-19 | 1,838,576 | `fe0445297599e599652fb26e69cb690fbd379e57acf23105c647f64f11e49e34` |
 
 `GGS-PS1-1.12.bin` is the same image under the name pattern of the wired accessories. The S-Station can operate as a wired device.
@@ -101,20 +105,22 @@ The Smart G12 descriptors identify the ESP-IDF SDK build. The application build 
 
 These products communicate over RS-485. During an accessory update the phone uses BLE to reach the parent controller, which relays the transfer over the wired bus. The parent’s BLE mode applies to that wireless leg.
 
-| Product | Firmware model | Wired type | Target hardware | Firmware releases |
+| Product | Firmware model | Wired type | Hardware | Firmware releases |
 |---|---|---|---|---|
 | Three-in-one soil temperature, moisture and conductivity probe | GGS-STHE | `0xAA01` | 2.0 | 2.2 |
 | Air temperature and humidity sensor | GGS-SH | `0xAA02` | 4.0 | 2.1 |
 | CO₂ sensor | GGS-CO2 | `0xAA03` | 2.8 | 2.0, 2.2 |
+| CO₂ sensor, newer hardware | GGS-CO2 | `0xAA03` | 3.8 | 2.2 (no file known) |
 | Inline exhaust fan | GGS-AE | `0xAA06` | 4.0 | 2.4, 2.6 |
 | Four-in-one sensor | GGS-SENSOR4, named GGS-PPFD in CB 2.9 | `0xAA0A` | 4.0 | 2.2 |
 | Grow-room heater | GGS-HEATER | `0xAA0B` | 3.0 | 3.9 |
 | Dehumidifier | GGS-CDH | `0xAA0D` | 1.0 | 1.4 |
 | Humidifier | GGS-HUMIDIFIER | `0xAA0E` | 5.0 | 2.1 |
+| Two-in-one light/control adapter, second generation | GGS-APLC2 | `0xAA0F` | 1.0 | 2.1 (no file known) |
 | Five-in-one environmental sensor | GGS-SENSOR5 | `0xAA10` | 2.0 | 2.4, 2.5 |
 | GGS IR Remote / AC Companion | GGS-IR / SF-IRAC | `0xAA13` | 1.0 | 1.3 |
 
-Each image targets one hardware version. The sensor and accessory images embed their wired type, target hardware and firmware version, and these values match the filenames.
+Each image targets one hardware version. The sensor and accessory images embed their wired type, target hardware and firmware version, and these values match the filenames. Both CO₂ images target hardware 2.8 and are not for hardware 3.8.
 
 ### Sensor images
 
@@ -141,13 +147,12 @@ Each image targets one hardware version. The sensor and accessory images embed t
 
 ### Other wired device identities
 
-No firmware file is known for the following accessory models. AC5, AC10 and S-Station can also operate as wired devices under type codes `0xAA05`, `0xAA07` and `0xAA0C`, respectively. Their main firmware is listed above.
+No firmware file or version is known for the following accessory models. AC5, AC10 and S-Station can also operate as wired devices under type codes `0xAA05`, `0xAA07` and `0xAA0C`, respectively. Their main firmware is listed above.
 
 | Wired type | Model | Product or function |
 |---|---|---|
 | `0xAA04` | GGS-AP2 | Two-in-one light and fan adapter |
 | `0xAA08` | GGS-BF | Clip fan, including ClipFan6 |
-| `0xAA0F` | GGS-APLC2 | Two-in-one light/control adapter, second generation |
 | `0xAA12` | GGS-APDRY | Accessory listed by CB 3.2. Retail identity unknown. |
 | `0xAA14` | GGS-WATER | Water leak and level detector with refill monitoring |
 
