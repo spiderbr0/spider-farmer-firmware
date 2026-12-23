@@ -1,6 +1,6 @@
 # Spider Farmer firmware and BLE compatibility
 
-The catalog covers 51 firmware files for seven main-device families and ten wired device families. Two of the files are identical copies of the S-Station 1.12 image. Three companion data files are listed separately.
+The catalog covers 60 firmware files for seven main-device families and ten wired device families. Two of the files are identical copies of the S-Station 1.12 image. Three companion data files are listed separately.
 
 ## Main devices
 
@@ -8,15 +8,17 @@ BLE modes describe the **application payload** on Bluetooth Low Energy. **Mixed*
 
 | Product | Model or board family | Product code | Mixed | AES only | Plaintext |
 |---|---|---:|---|---|---|
-| GGS Grow Controller | SF-GGS-CB | 1004 | 2.9, 3.2, 3.11 | 3.12, 3.14, 3.20, 3.23 | — |
+| GGS Grow Controller | SF-GGS-CB | 1004 | 2.9, 2.13, 3.2, 3.11 | 3.12, 3.14, 3.20, 3.23 | — |
 | GGS Pro Controller | SF-GGS-ICB | 1008 | 2.17 | 2.21, 2.22, 3.2, 3.3 | — |
 | AC5 five-outlet power strip | SF-GGS-PS5 / S-ZC5 | 1002 | 2.9, 3.2, 3.9 | 3.12, 3.14, 3.23 | — |
 | AC10 ten-outlet power strip | SF-GGS-PS10 / S-ZC10 | 1003 | 2.9, 3.2, 3.9 | 3.12, 3.14, 3.23 | — |
 | GGS S-Station smart energy plug | SF-GGS-PS1 / US-110, US-240, EU-240 | 1007 | 1.4, 1.5 | 1.9, 1.12, 1.13 | — |
-| SE light dimmer, confirmed on SE4500 | SF-GGS-LC / S-TG-A | 1005 | — | 1.7 | 1.0, 1.1, 1.4, 1.5 |
+| SE light dimmer, confirmed on SE4500 | SF-GGS-LC / S-TG-A | 1005 | — | 1.7 | 0.2–0.9, 1.0, 1.1, 1.4, 1.5 |
 | Smart G12 hydroponic system and grow light | SmartG12 | 1001 | — | — | 1.0, 1.7, 1.8 |
 
 The first confirmed AES-only CB, AC5 and AC10 release is 3.12. The directly comparable S-Station releases bracket that change between 1.5 and 1.9.
+
+**Early dimmer releases.** LC 0.2–0.9 accept raw JSON and plaintext JSON frames, as 1.0 does. They contain no BLE payload encryption.
 
 **The Pro Controller has two hardware branches.** ICB 2.17, 2.21 and 2.22 identify project `SF-GGS-ICB` and ESP32-P4 silicon revisions 0.1–1.99. ICB 3.2 and 3.3 identify project `SF-GGS-ICB-V32` and revisions 3.1–3.99. The revision ranges do not overlap.
 
@@ -29,6 +31,7 @@ The first confirmed AES-only CB, AC5 and AC10 release is 3.12. The directly comp
 | File (internal version if different) | Build date | Modified (UTC) | Bytes | SHA-256 |
 |---|---|---|---:|---|
 | [SF-GGS-CB-2.9.bin](SF-GGS-CB-2.9.bin) | 2025-03-22 | 2025-03-31 | 2,069,360 | `9a647cf8137ca8638bd7e4fd70c0a5032f4d8b24d445c99d394a4e43a2f695aa` |
+| [SF-GGS-CB-2.13.bin](SF-GGS-CB-2.13.bin) | 2025-06-26 | 2025-07-08 | 2,081,136 | `b79b8c8bc296898e1de6cac01adb238e9627250b6c55a4331315717261666259` |
 | [SF-GGS-CB-3.2.bin](SF-GGS-CB-3.2.bin) | 2025-08-29 | 2025-09-06 | 2,128,608 | `0fee676b8f580060ad87a52b2730285a0ee671a85daf9310b15ad9696d493cf6` |
 | [SF-GGS-CB-3.11-0-2-1.bin](SF-GGS-CB-3.11-0-2-1.bin) | 2025-12-22 | 2025-12-23 | 2,173,872 | `d2bf69521699eb103487808f08c41ed944d82873e4adaff0c9923b116234b7eb` |
 | [SF-GGS-CB-3.12-0-2-1.bin](SF-GGS-CB-3.12-0-2-1.bin) | 2026-01-06 | 2026-01-13 | 2,175,760 | `60743c6cf66eaf0b71930e0d4b6333a32f55571fc0abb09675fd3cff673224c8` |
@@ -85,11 +88,22 @@ The first confirmed AES-only CB, AC5 and AC10 release is 3.12. The directly comp
 
 | File (internal version if different) | Build date | Modified (UTC) | Bytes | SHA-256 |
 |---|---|---|---:|---|
+| [SF-GGS-LC-0.2.bin](SF-GGS-LC-0.2.bin) (`0.1-1-gf922534-dirty`) | 2024-05-08 | 2024-05-15 | 1,433,040 | `63b6561adb6200513ea9d788e6da0071e92d6873247b34f2f73b09fb84b5a857` |
+| [SF-GGS-LC-0.3.bin](SF-GGS-LC-0.3.bin) (`0.2-2-g050360b`) | 2024-05-09 | 2024-05-15 | 1,433,152 | `4ff4cde95e63a3b37a623fb3ba6e488668f8a34386d5c9b600231a664fcbc2d8` |
+| [SF-GGS-LC-0.4.bin](SF-GGS-LC-0.4.bin) (`0.3-4-gd425f7c`) | 2024-05-09 | 2024-05-15 | 1,433,856 | `4a9bc7bcb39334590b0574c966e59fc713350f7c3f5b38e9b66128d96d77cde2` |
+| [SF-GGS-LC-0.5.bin](SF-GGS-LC-0.5.bin) (`0.4-3-g06c2abc`) | 2024-05-10 | 2024-05-15 | 1,433,920 | `e898b420bf7cf1d35d6c670b4073fb74eb2cc0d5ab41ebc57486db6b8b492087` |
+| [SF-GGS-LC-0.6.bin](SF-GGS-LC-0.6.bin) (`0.4-6-g51114f1`) | 2024-05-11 | 2024-05-15 | 1,434,272 | `18dc3c91a3f66132d0f11b7a30a82a1ee236854393b1c1219be28ee8f180319a` |
+| [SF-GGS-LC-0.7.bin](SF-GGS-LC-0.7.bin) | 2024-05-11 | 2024-05-15 | 1,434,176 | `d61467a3999cf277873d5d2974a910646c8256c8d33c69822a71362906d34797` |
+| [SF-GGS-LC-0.8.bin](SF-GGS-LC-0.8.bin) (`0.7`) | 2024-05-11 | 2024-05-15 | 1,434,560 | `f0e825170191c2d2efb6ca17ad84f2d885bce63ad8286a8b2078818e8c661ac9` |
+| [SF-GGS-LC-0.9.bin](SF-GGS-LC-0.9.bin) (`SF-GGS-LC-0.8-2-g9081590-dirty`) | 2024-05-12 | 2024-05-15 | 1,391,936 | `b73cdfe06b526bd4059ad67f45fdb8fd41449155d18e796449b13cf4230c4dc1` |
 | [SF-GGS-LC-1.0.bin](SF-GGS-LC-1.0.bin) (`0.9-3-g304091c-dirty`) | 2024-05-13 | 2024-05-15 | 1,392,480 | `fa85b48cf7dcbc36a7d392a4eaaf2be63d442fd103cb2f948fc1a19126fdd564` |
 | [SF-GGS-LC-1.1.bin](SF-GGS-LC-1.1.bin) (`v1.0`) | 2024-05-14 | 2024-05-15 | 1,392,880 | `fa7d3f59d2403bafa5a6a60a5168ab119cd8565682fb6b8801bb1baf766cae0e` |
 | [SF-GGS-LC-1.4.bin](SF-GGS-LC-1.4.bin) (`1.3-2-gec65b51-dirty`) | 2024-05-20 | 2024-05-22 | 1,393,552 | `b600f1fbd5a33d59fe148986fdb04e053b8f9a1c4d23a90b4b16122a9507fb47` |
 | [SF-GGS-LC-1.5.bin](SF-GGS-LC-1.5.bin) (`1.4-14-ga9f33be-dirty`) | 2024-07-11 | 2024-12-10 | 1,512,320 | `6dc2f8ba6461d865e4252123e81bfc7dd578eeb6a4f645ac9bb0c3dd6e6701e5` |
 | [SF-GGS-LC-1.7-0-1-2.bin](SF-GGS-LC-1.7-0-1-2.bin) | 2026-01-09 | 2026-01-12 | 1,609,296 | `51b5b10068cb845fe96c708b3c811a83ed3b4ff9b2369769733061b1885d85fa` |
+
+LC 0.7 and 0.8 are different images with the same application descriptor. LC 0.8 additionally contains the build time May 12, 2024 15:07:32 and is the first
+release that names the board `S-TG-A-PCB-V3.0`.
 
 ### Smart G12
 
@@ -153,7 +167,7 @@ No firmware file or version is known for the following accessory models. AC5, AC
 |---|---|---|
 | `0xAA04` | GGS-AP2 | Two-in-one light and fan adapter |
 | `0xAA08` | GGS-BF | Clip fan, including ClipFan6 |
-| `0xAA12` | GGS-APDRY | Accessory listed by CB 3.2. Retail identity unknown. |
+| `0xAA12` | GGS-APDRY | Accessory listed by CB 2.13 and 3.2. Retail identity unknown. |
 | `0xAA14` | GGS-WATER | Water leak and level detector with refill monitoring |
 
 ### Retail models with unresolved firmware assignments
